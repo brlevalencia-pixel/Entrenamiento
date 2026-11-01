@@ -290,7 +290,7 @@ const REGLAS = [
   "Si la altura del salto baja o el pie tarda más en despegar, la serie se terminó.",
   "2 a 3 minutos de descanso en saltos y series pesadas. El descanso corto aquí estorba.",
   "Molestia en el tendón rotuliano o de Aquiles significa bajar contactos, no aguantar.",
-  "Todo lo unilateral empieza por la izquierda y la derecha iguala sus repeticiones. Regla provisional hasta hacer el test de salto a una pierna, que es la medida válida del 10 %.",
+  "Alterna el lado que empieza en lo unilateral. El test de salto a una pierna cerró la asimetría en 2 %, con la izquierda ligeramente más fuerte: el 20 % que salía de contar repeticiones era ruido.",
   "En accesorios, la última serie al fallo técnico. Los ejercicios principales siguen en 3-6 repeticiones sin llegar al fallo.",
   "Dominadas y fondos estrictos: sin balanceo, sin rebote. Si no llegas al rango, quita peso del chaleco.",
   "Entre las dos sesiones de pierna deja al menos 48 horas."
@@ -358,7 +358,7 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
   bloques:[
    {t:"Fuerza",ej:[
     {x:"Dominada prona con chaleco",s:5,r:"3-5",t:"2-0-X",d:150,c:"16 kg",niv:1,loc:"Ambos",
-     n:"Estricta: cuelgue completo, sin balanceo ni patada, barbilla claramente sobre la barra. Si no llegas a 3, quita peso del chaleco, no te ayudes con impulso."},
+     n:"Estricta: cuelgue completo, sin balanceo ni patada, barbilla claramente sobre la barra. Si no llegas a 3, quita peso del chaleco, no te ayudes con impulso. Los 16 kg se quedan hasta que completes todas las series con el mismo número de repeticiones durante dos microciclos seguidos: la inconsistencia entre series es la señal de que la carga aún no está dominada. Ahi entran discos en una mochila, de 2 en 2 kg."},
     {x:"Dominada en anillas, agarre supino",s:3,r:"6-8",t:"2-0-1",d:120,c:"Peso corporal",niv:2,loc:"Ambos",
      n:"Las anillas permiten que la muñeca rote sola. Termina con los codos pegados al cuerpo. Si quedan bajas, las piernas van flexionadas y colgando al frente: suma demanda de core y agarre, y es dificultad extra bienvenida."}
    ]},
@@ -388,13 +388,15 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
    ]},
    {t:"Fuerza",ej:[
     {x:"Fondos en paralelas con chaleco",s:5,r:"5-6",t:"3-0-X",d:150,c:"16 kg",niv:1,loc:"Ambos",
-     n:"Estrictos: sin rebote abajo y sin balanceo de piernas. Baja hasta hombro a la altura del codo, sin más."},
+     n:"Estrictos: sin rebote abajo y sin balanceo de piernas. Baja hasta hombro a la altura del codo, sin más. Los 16 kg se quedan hasta que completes todas las series con el mismo número de repeticiones durante dos microciclos seguidos: la inconsistencia entre series es la señal de que la carga aún no está dominada. Ahi entran discos en una mochila, de 2 en 2 kg."},
     {x:"Flexión pike con pies elevados",s:4,r:"6-8",t:"3-0-1",d:120,c:"Peso corporal",niv:2,loc:"Ambos",
      n:"Con los pies a la altura de la cadera el torso queda inclinado, así que el empuje sale en diagonal: es una declinada con más hombro, que es lo que quieres para bloqueo y saque. Con chaleco. La progresión es carga y altura de pies, no la parada de manos, que sale del programa."}
    ]},
    {t:"Accesorio",ej:[
     {x:"Flexión en paralelas chicas con chaleco",s:4,r:"8-10",t:"3-1-0",d:90,c:"16 kg",niv:2,loc:"Ambos",
      n:"Reemplaza a la declinada. Sobre las paralelas el pecho baja por debajo de las manos, y esa posición estirada es donde recibe más tensión: la declinada no la da porque el suelo frena antes. Pausa de 1 s abajo. Última serie al fallo técnico."},
+    {x:"Extensión de tríceps sobre la cabeza",s:3,r:"10-12",t:"3-0-1",d:60,c:"Mancuerna 10 kg",niv:3,loc:"Ambos",
+     n:"Lo único que tu programa no toca del tríceps: la cabeza larga cruza el hombro y solo se estira del todo con el brazo encima de la cabeza, posición que los fondos y el pike nunca alcanzan. Las dos manos en una mancuerna, sentado o de pie, codos apuntando al frente y quietos, baja detrás de la nuca buscando el estiramiento. Al final de la sesión y el primero que sale si falta tiempo."},
     {x:"Flexión explosiva",s:3,r:"5",t:"X",d:120,c:"Sin carga",niv:3,loc:"Ambos",
      n:"Fresco dentro del bloque, nunca al final. Busca máxima velocidad de despegue, no altura. La serie termina cuando baja la velocidad, no cuando se acaban las repeticiones: en potencia, una repetición lenta no cuenta."}
    ]},
@@ -412,22 +414,22 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
    {t:"Fuerza",ej:[
     {x:"Salto a una pierna (medición)",s:1,r:"3 por lado",t:"X",d:120,c:"Sin carga",k:6,niv:2,loc:"Ambos",
      n:"No es entrenamiento, es medición, y va primero porque necesita piernas frescas. Tres por lado contra la pared con tiza, la mejor de cada uno. Resuelve la asimetría con la prueba que la literatura valida, y de paso da tendencia de potencia unilateral. Siempre sin chaleco."},
-    {x:"Sentadilla con carga completa",s:4,r:"8-10",t:"4-2-0",d:150,c:"30 kg",niv:2,loc:"Ambos",
-     n:"El patrón bilateral que faltaba: el despegue de remate es a dos pies. Chaleco 16, mancuernas 10 y muñequeras 4, que van en las muñecas y por tanto aportan completo: 38 % de sobrecarga. La dificultad la pone el tempo: bajada de 4 s y pausa real de 2 s abajo, sin rebote. Si superas 12 reps limpias, ya no queda margen con este equipo."},
+    {x:"Sentadilla con carga completa",s:4,r:"8-10",t:"4-2-0",d:150,c:"40 kg",niv:2,loc:"Ambos",
+     n:"El patrón bilateral que faltaba: el despegue de remate es a dos pies. Chaleco 16, mancuernas 20 y muñequeras 4, que van en las muñecas y por tanto aportan completo: 51 % de sobrecarga. Las mancuernas van apoyadas al hombro, una a cada lado del cuello, NO colgando de las manos: a profundidad los extremos chocan con el piso y el agarre se vuelve el limitante antes que la pierna. Subes de 30 a 40 kg porque a 30 hiciste 12 reps, y eso proyecta un máximo cerca de 150 kg totales; 40 kg externos caen justo en el rango de 8-10. La dificultad la pone también el tempo: bajada de 4 s y pausa real de 2 s abajo, sin rebote. Si no llegas a 8 reps limpias, quita discos antes que recortar el recorrido."},
     {x:"Sentadilla búlgara con chaleco",s:4,r:"6-8 por pierna",t:"3-0-X",d:150,c:"16 kg",niv:1,loc:"Ambos",
-     n:"Empieza por la izquierda e iguala las reps de la derecha a lo que haga la izquierda. No subas carga mientras la asimetría siga por encima del 10 %."},
+     n:"Alterna el lado que empieza. El test de salto cerró la asimetría en 2 %, así que ya no hay lado débil que compensar."},
     {x:"Pistol squat excéntrico",s:3,r:"5 por pierna (empieza en 3)",t:"4-0-asist.",d:150,c:"Peso corporal",niv:3,loc:"Ambos",
      n:"Solo la bajada, 4-5 s, desde un escalón alto para que la pierna libre quede colgando. El concéntrico lo haces con las dos piernas o asistido en anillas. Resuelve el techo de carga sin comprar nada. Empieza en 3 repeticiones y suma una por semana: el excéntrico puro genera bastante más daño muscular. Progresión de carga: sin peso, luego chaleco, luego chaleco más mancuernas. La mancuerna al frente sola funciona de contrapeso y facilita el equilibrio, así que no es un escalón más difícil."},
-    {x:"Peso muerto rumano a una pierna",s:4,sr:3,r:"8-10 por lado",t:"3-0-1",d:120,c:"26 kg",niv:2,loc:"Ambos",
-     n:"Lo que más aporta al salto de todo lo añadido. Apoya la punta de los dedos en una pared: a una pierna con 26 kg el limitante es el equilibrio, no el isquio, y si te tambaleas las series se desperdician. Si aun así no se sostiene, quita el chaleco y deja solo las mancuernas: el peso que cuelga carga mejor la bisagra. Empieza por la izquierda."},
+    {x:"Peso muerto rumano a una pierna",s:4,sr:3,r:"8-10 por lado",t:"3-0-1",d:120,c:"10 kg",niv:2,loc:"Ambos",
+     n:"Lo que más aporta al salto de todo lo añadido. El chaleco sale, y la razón es mecánica, no solo de comodidad: en una bisagra de cadera la masa sobre el torso queda lejos del eje y el momento se lo come la lumbar, que es exactamente la molestia que sentiste. La mancuerna cuelga por debajo de la cadera, con brazo de palanca casi nulo sobre la columna, y ademas hace de contrapeso que estabiliza. Arrancas en 10 kg, 5 por mano, con el kit cargado al mínimo. Apoya la punta de los dedos en una pared si hace falta: el limitante debe ser el isquio, no el equilibrio. Cuando saques 10 reps limpias por lado, sube a 7 por mano y después a 10. Alterna el lado que empieza."},
     {x:"Empuje de cadera a una pierna",s:5,r:"8-10 por lado",t:"3-0-1",d:120,c:"16 kg",niv:3,loc:"Ambos",
-     n:"Pasa de potencia a volumen: con tempo controlado deja de cubrir la extensión explosiva —eso lo dan ahora la aproximación técnica y el contramovimiento— y se convierte en tu principal fuente de glúteo e isquio. Hombros sobre banco o sofá firme a la altura de los omóplatos, espinilla vertical arriba, barbilla al pecho y costillas abajo. Pausa de medio segundo arriba apretando el glúteo."},
+     n:"Pasa de potencia a volumen: con tempo controlado deja de cubrir la extensión explosiva -eso lo dan ahora la aproximación técnica y el contramovimiento- y se convierte en tu principal fuente de glúteo e isquio. Hombros sobre banco o sofá firme a la altura de los omóplatos, espinilla vertical arriba, barbilla al pecho y costillas abajo. Pausa de medio segundo arriba apretando el glúteo. Se queda en chaleco 16 kg y sube de a poco en este orden: muñequeras de 2 kg sobre el chaleco, luego 4 kg, y solo después una mancuerna sobre el pliegue de la cadera con una toalla doblada debajo."},
     {x:"Curl nórdico deslizante, o curl en anillas",s:4,r:"6-8",t:"3-0-1",d:120,c:"Peso corporal",niv:2,loc:"Ambos",
      n:"Boca arriba, talones sobre un paño en piso liso, cadera elevada: deslizas los talones hacia adelante resistiendo y vuelves. No necesita anclaje de tobillos, que es lo que no tienes. Alternativa equivalente: curl de isquios en anillas, talones dentro de las anillas y cadera elevada, alternando con el deslizante en bloques de 6-8 semanas con las mismas 4 series. No suma volumen ni es superior: es variación. Si la cadera cae, acortaste el recorrido."}
    ]},
    {t:"Accesorio",ej:[
     {x:"Flexión de talones unilateral",s:4,r:"8-10 por pierna",t:"2-1-2",d:90,c:"16 kg",niv:3,loc:"Ambos",
-     n:"Desde un escalón, con el talón cayendo por debajo del borde. Empieza por la izquierda: también ahí hay 11 % de asimetría. Última serie al fallo técnico."}
+     n:"Desde un escalón, con el talón cayendo por debajo del borde. Alterna el lado que empieza. Última serie al fallo técnico."}
    ]}
   ]},
 
@@ -435,19 +437,21 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
   bloques:[
    {t:"Fuerza",ej:[
     {x:"Dominada supina con chaleco",s:5,r:"4-6",t:"2-0-X",d:150,c:"16 kg",niv:1,loc:"Ambos",
-     n:"Mismo esquema del tirón prono cambiando el agarre, y con la misma exigencia de técnica estricta."},
+     n:"Mismo esquema del tiron prono cambiando el agarre, y con la misma exigencia de técnica estricta. Los 16 kg se quedan hasta que completes todas las series con el mismo número de repeticiones durante dos microciclos seguidos: la inconsistencia entre series es la señal de que la carga aún no está dominada. Ahi entran discos en una mochila, de 2 en 2 kg."},
     {x:"Dominada en anillas, agarre neutro",s:3,r:"6-8",t:"2-0-1",d:120,c:"Peso corporal",niv:2,loc:"Ambos",
      n:"El agarre neutro es el más amable con el codo. Buen sitio para acumular volumen sin desgaste."}
    ]},
    {t:"Accesorio",ej:[
     {x:"Australiana en anillas con chaleco",s:4,r:"8-10",t:"2-1-1",d:90,c:"16 kg",niv:2,loc:"Ambos",
      n:"En anillas exige más estabilidad que en barra. Cuerpo en línea recta de tobillo a cabeza. Última serie al fallo técnico."},
+    {x:"Curl inclinado con mancuernas",s:3,r:"12-15",t:"3-0-1",d:60,c:"Mancuernas 10 kg",niv:3,loc:"Ambos",
+     n:"Sentado en el suelo con la espalda apoyada en el borde del sofá, unos 45-60° de inclinación, brazos colgando a los lados: así el brazo queda detrás del torso y la cabeza larga trabaja estirada, que es la posición que las dominadas no alcanzan. Si no es cómodo, de pie también sirve para el objetivo estético, solo que deja de llenar una laguna. Con 10 kg saldrán muchas repeticiones: llévalo al fallo, que para hipertrofia las cargas bajas al fallo igualan a las altas."},
     {x:"Face pull en anillas",s:3,r:"15",t:"2-1-2",d:60,c:"Banda ligera",niv:3,loc:"Ambos",
      n:"Tira hacia la frente separando las manos al final. Es distinto de la apertura posterior: aquí las manos suben hacia la cara."}
    ]},
    {t:"Preventivo",ej:[
-    {x:"Rotación externa con banda a 90°",s:3,r:"15 por lado",t:"2-1-2",d:45,c:"Banda ligera",niv:3,loc:"Ambos",
-     n:"Repetido a propósito: la salud del manguito necesita frecuencia, no intensidad. Métela en los descansos."},
+    {x:"Rotación externa con mancuerna, acostado de lado",s:3,r:"12 por lado",t:"2-1-2",d:45,c:"2-4 kg",niv:3,loc:"Ambos",
+     n:"Acostado de lado, codo pegado al costado a 90°, rotas el antebrazo hacia el techo. Con mancuerna en vez de banda porque la curva de resistencia es la correcta y puedes progresar de kilo en kilo. Carga MUY ligera: la barra sola son 2 kg y con un disco de 1 por lado quedan 4. Los rotadores son músculos pequeños, no les pongas los 10 kg. En la otra sesión de tirón se queda la banda, para conservar la frecuencia que el manguito necesita."},
     {x:"Colgarse de la barra",s:3,r:"30 s",t:"—",d:60,c:"Peso corporal",niv:3,loc:"Ambos",
      n:"15 s colgado pasivo y 15 s activo hundiendo las escápulas. Codo apenas suelto, no bloqueado, y agarre pronado al ancho de hombros: con el brazo rígido la tracción se concentra en el codo, que es donde apareció molestia. Si persiste, quédate solo con los 15 s pasivos."}
    ]}
@@ -470,8 +474,8 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
    {t:"Preventivo",ej:[
     {x:"Gesto de ataque: desaceleración",s:3,r:"10 por lado",t:"1-0-4",d:60,c:"Banda media",niv:3,loc:"Ambos",
      n:"Cuatro segundos de frenada controlada en cada repetición."},
-    {x:"Hollow hold",s:3,r:"40 s",t:"—",d:60,c:"Peso corporal",niv:3,loc:"Ambos",
-     n:"Lumbar pegada al suelo en todo momento. Si se despega, sube las piernas hasta que puedas mantenerla."}
+    {x:"Rueda abdominal, de rodillas",s:3,r:"8-12",t:"3-0-1",d:60,c:"Peso corporal",niv:3,loc:"Ambos",
+     n:"Reemplaza al hollow hold: mismo patrón antiextensión. En el estudio EMG de referencia el rollout aparece entre los de mayor activación de recto abdominal y oblicuos, con actividad lumbar baja. Con tu experiencia previa arrancas en rango completo de rodillas, 8-12 reps, no en rango corto. El fallo no es no poder volver, es que la lumbar se arquee: ahi acortas el recorrido. Costillas abajo y pelvis metida. Progresión cuando 3x12 salga limpio: pausa de 2 s en extensión, después de pie contra la pared. Se queda en una sola sesión de empuje: un ejercicio de antiextensión hecho a nivel real rinde más que dos fáciles, y las sesiones de empuje ya son las más largas."}
    ]}
   ]}
 ];
@@ -479,7 +483,7 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
 const PLYO = {
  fuerza:{
   1:[{x:"Pogos (rebotes de tobillo)",s:3,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Ambos",
-      n:"Rodillas casi rectas. El objetivo no es altura sino mínimo tiempo de contacto. Admite chaleco en las series de entrenamiento. La que cronometras, sin él."},
+      n:"Reemplaza al hollow hold: mismo patrón antiextensión. En el estudio EMG de referencia el rollout aparece entre los de mayor activación de recto abdominal y oblicuos, con actividad lumbar baja. Con tu experiencia previa arrancas en rango completo de rodillas, 8-12 reps, no en rango corto. El fallo no es no poder volver, es que la lumbar se arquee: ahi acortas el recorrido. Costillas abajo y pelvis metida. Progresión cuando 3x12 salga limpio: pausa de 2 s en extensión, después de pie contra la pared. Se queda en una sola sesión de empuje: un ejercicio de antiextensión hecho a nivel real rinde más que dos fáciles, y las sesiones de empuje ya son las más largas."},
      {x:"Salto a escalón alto",s:3,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:1,loc:"Ambos",
       n:"Sube de un salto y baja caminando. Nunca bajes saltando. Puedes usar chaleco en las series de entrenamiento, pero la que anotas va siempre sin él."}],
   2:[{x:"Salto vertical con aproximación",s:4,sm:3,r:"3",t:"X",d:150,c:"Sin carga",k:3,niv:1,loc:"Espacio",
@@ -504,16 +508,20 @@ const PLYO = {
  reactivo:{
   1:[{x:"Pogos (rebotes de tobillo)",s:4,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Ambos",
       n:"Cuatro series y nada más. El tendón se adapta más lento que el músculo. Admite chaleco en las series de entrenamiento. La que cronometras, sin él."}],
-  2:[{x:"Pogos (rebotes de tobillo)",s:5,sr:4,sm:4,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Espacio",
+  2:[{x:"Pogos (rebotes de tobillo)",s:4,sr:3,sm:4,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Espacio",
       n:"Mínimo tiempo de contacto en cada rebote. Admite chaleco en las series de entrenamiento. La que cronometras, sin él."},
-     {x:"Pogos (rebotes de tobillo)",s:4,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Casa",
+     {x:"Pogos (rebotes de tobillo)",s:3,sm:4,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Casa",
       n:"Una serie menos que con espacio, porque en casa la cuerda añade volumen sobre el mismo tejido. Admite chaleco en las series de entrenamiento. La que cronometras, sin él."},
+    {x:"Pogos a una pierna",s:1,r:"5 por lado",t:"X",d:90,c:"Sin carga",k:10,niv:2,loc:"Ambos",
+      n:"Una sola serie, 5 rebotes por pierna, sustituyendo una serie bilateral: el total de contactos no cambia. El despegue de remate es a dos pies, pero el paso previo frena con una, y en tenis cada cambio de dirección es un freno unilateral. No es correctivo -tu asimetría salió en 2 %- asi que no hay prisa. Entra solo si los bilaterales salen limpios: si el tiempo de contacto se alarga a una pierna, vuelve a bilateral. Cuando se sienta estable, sube a 2 series y baja otra bilateral."},
      {x:"Salto a escalón alto",s:3,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:2,loc:"Ambos",
       n:"Sube de un salto y baja caminando. Puedes usar chaleco en las series de entrenamiento, pero la que anotas va siempre sin él."}],
-  3:[{x:"Pogos (rebotes de tobillo)",s:5,sr:4,sm:4,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Espacio",
+  3:[{x:"Pogos (rebotes de tobillo)",s:4,sr:3,sm:4,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Espacio",
       n:"El objetivo no es altura sino que el pie salga del suelo lo antes posible. Admite chaleco en las series de entrenamiento. La que cronometras, sin él."},
-     {x:"Pogos (rebotes de tobillo)",s:4,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Casa",
+     {x:"Pogos (rebotes de tobillo)",s:3,sm:4,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Casa",
       n:"Una serie menos que con espacio, porque en casa la cuerda añade volumen sobre el mismo tejido. Admite chaleco en las series de entrenamiento. La que cronometras, sin él."},
+    {x:"Pogos a una pierna",s:1,r:"5 por lado",t:"X",d:90,c:"Sin carga",k:10,niv:2,loc:"Ambos",
+      n:"Una sola serie, 5 rebotes por pierna, sustituyendo una serie bilateral: el total de contactos no cambia. El despegue de remate es a dos pies, pero el paso previo frena con una, y en tenis cada cambio de dirección es un freno unilateral. No es correctivo -tu asimetría salió en 2 %- asi que no hay prisa. Entra solo si los bilaterales salen limpios: si el tiempo de contacto se alarga a una pierna, vuelve a bilateral. Cuando se sienta estable, sube a 2 series y baja otra bilateral."},
      {x:"Salto a escalón alto por velocidad",s:5,sr:3,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:2,loc:"Ambos",
       n:"Altura 40-50 cm, unos tres peldaños, con aterrizaje casi de pie. Con el escalón de 77 cm sí se sube sin impulso, pero recogiendo unos 45 cm de rodillas: eso mide flexibilidad de cadera, no potencia. Si 40-50 cm no es posible, cámbialo por salto largo sin carrera. El escalón de 77 sí sirve para subida explosiva a un paso. Baja caminando siempre. Puedes usar chaleco en las series de entrenamiento, pero la que anotas va siempre sin él."},
      {x:"Drop jump desde 30-40 cm",s:4,r:"3",t:"X",d:150,c:"Sin carga",k:3,niv:1,loc:"Ambos",
@@ -547,7 +555,7 @@ const SAIYAN = [
 /* Parámetros del seguimiento */
 const VENTANA = 28;          // días de la ventana rodante
 const META_SESIONES = 20;    // sesiones esperadas en esa ventana
-const BLOQUEO_DIAS = 7;      // cuánto dura el castigo Ozaru
+const BLOQUEO_DIAS = 2;      // 48 h: lo mismo que la restricción que penaliza
 const PESO = {1:0.55, 2:0.80, 3:1.00};   // mínima, reducida, completa
 const PESOLAB = {1:"0,55", 2:"0,80", 3:"1,00"};
 
@@ -584,6 +592,9 @@ const MET = {
   "Salto contramovimiento con manos en la cadera": {id:"cmj",      u:"cm en la pared"},
   "Salto a escalón alto por velocidad":            {id:"escalon",  esc:true, meta:5},
   "Salto a escalón alto":                          {id:"escalon",  esc:true, meta:5},
+  "Extensión de tríceps sobre la cabeza":          {id:"triceps",  u:"reps", meta:15},
+  "Curl inclinado con mancuernas":                 {id:"curl",     u:"reps", meta:20},
+  "Rueda abdominal, de rodillas":                  {id:"rueda",    u:"reps", meta:12},
   "Salto a una pierna (medición)":                 {id:"sl",       u:"cm en la pared", par:true}
 };
 
@@ -928,7 +939,7 @@ function panelRendimiento(){
         const debil = r.sl_i < r.sl_d ? "izquierda" : "derecha";
         sub = `asimetría ${asim.toFixed(1).replace(".",",")} %, ` +
               (asim>10 ? `por encima del 10 %: mantén la regla de empezar por la ${debil} e igualar repeticiones, y considera devolver la serie extra`
-                       : "por debajo del 10 %: puedes retirar la regla de empezar por la izquierda") + ` · ` + sub;
+                       : "por debajo del 10 %: no hay asimetría que corregir") + ` · ` + sub;
       }
       html += `<p class="ind-sub">${esc(sub)}</p>`;
     } else {
@@ -1287,7 +1298,7 @@ function pintaRegistro(){
     ? "La diferencia entre los dos es lo que están aportando los partidos. Si Programa sigue bajando mientras Carga se sostiene, el entrenamiento se está quedando atrás detrás de la competencia."
     : "Programa y Carga van parejos: lo que ves es entrenamiento, no competencia."}</p>
   <p class="reg-sub" style="margin-top:10px">Ventana rodante de ${VENTANA} días, sin reinicios: el nivel refleja siempre las últimas cuatro semanas y baja si aflojas. Cada sesión aporta según la versión que elegiste, completa ${PESOLAB[3]}, reducida ${PESOLAB[2]} y mínima ${PESOLAB[1]}, multiplicado por cuánto terminaste. La meta son ${META_SESIONES} puntos.${
-    K.bloq ? " Ahora mismo estás bloqueado en Ozaru por pasarte de un límite en los últimos "+BLOQUEO_DIAS+" días." : ""}</p>`;
+    K.bloq ? " Ahora mismo estás bloqueado en Ozaru por pasarte de un límite en las últimas 48 horas." : ""}</p>`;
 
   // --- Escalera de transformaciones ---
   html += `<div class="esc">`;
@@ -1433,7 +1444,7 @@ async function terminar(){
   subida = null;
   if(desp.bloq && !antes.bloq){
     subida = {n:"Ozaru", a:SAIYAN[0].a,
-      txt:"Te pasaste de un límite: contactos por encima del tope o menos de 48 horas entre sesiones de pierna. Poder sin control. El bloqueo se libera solo a los "+BLOQUEO_DIAS+" días."};
+      txt:"Te pasaste de un límite: contactos por encima del tope o menos de 48 horas entre sesiones de pierna. Poder sin control. El bloqueo se libera a las 48 horas, que es lo que dura la restricción que lo activó."};
   } else if(!desp.bloq && desp.nivel > antes.nivel){
     const t = SAIYAN[desp.nivel-1];
     subida = {n:t.n, a:t.a, txt:"Ki al "+Math.round(desp.ki*100)+" % en los últimos "+VENTANA+" días. Esta sesión aportó "+puntosDe(registro[0]).toFixed(2)+" puntos."};
