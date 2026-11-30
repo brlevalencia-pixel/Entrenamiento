@@ -73,6 +73,10 @@ body{font-family:var(--sans);background:var(--court);color:var(--chalk);
 .aviso{margin-top:16px;padding:12px 14px;background:var(--court-2);
   border-left:3px solid var(--acento);font-size:14px;line-height:1.5}
 .aviso.riesgo{border-left-color:var(--alert)}
+.aviso.toca{margin:0 0 16px;border-left-width:4px;font-size:15px}
+.aviso.toca b{font-size:19px}
+.aviso.toca p{margin:6px 0 4px}
+.toca-lab{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acento);font-weight:600;margin-bottom:2px}
 .aviso b{font-weight:600}
 .aviso button{background:none;border:0;color:var(--acento);font:inherit;font-weight:600;
   cursor:pointer;text-decoration:underline;padding:0;margin-left:4px}
@@ -222,6 +226,7 @@ details.panel[open] summary::after{content:"–"}
 .met-hist b{color:var(--acento);font-weight:600}
 .met-hist .ok{color:var(--done);font-weight:600}
 
+.ind-grupo{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acento);font-weight:600;margin:18px 0 2px}
 .rend h3{font-family:var(--cond);font-size:24px;font-weight:600;margin-bottom:3px}
 .ind{padding:14px 0;border-bottom:1px solid var(--line)}
 .ind-top{display:flex;align-items:baseline;gap:10px}
@@ -286,7 +291,7 @@ const CAL = [
 
 const REGLAS = [
   "La pliometría va primero y fresca. Si la haces cansado, entrenas resistencia, no potencia.",
-  "El chaleco en saltos depende del ejercicio: sí en salto a escalón, pogos y contramovimiento; no en drop jumps ni en el salto con aproximación. Nunca en las series de medición.",
+  "El chaleco en saltos depende del ejercicio: sí en salto a escalón y pogos; no en drop jumps ni en el salto con aproximación. Nunca en el día de prueba.",
   "Si la altura del salto baja o el pie tarda más en despegar, la serie se terminó.",
   "Descanso máximo de 2 minutos, también en saltos: con 3 repeticiones se recupera en ese tiempo. Solo dominadas y fondos con chaleco llevan 2 min 30 s.",
   "En los ejercicios a una pierna el reloj arranca al terminar la segunda pierna, así que cada pierna descansa además lo que tarda la otra.",
@@ -295,7 +300,8 @@ const REGLAS = [
   "Alterna el lado que empieza en lo unilateral. El test de salto a una pierna cerró la asimetría en 2 %, con la izquierda ligeramente más fuerte: el 20 % que salía de contar repeticiones era ruido.",
   "En accesorios, la última serie al fallo técnico. Los ejercicios principales siguen en 3-6 repeticiones sin llegar al fallo.",
   "Dominadas y fondos estrictos: sin balanceo, sin rebote. Si no llegas al rango, quita peso del chaleco.",
-  "Entre las dos sesiones de pierna deja al menos 48 horas."
+  "Trabaja la sesión que toca, en orden. Solo se pospone por un partido o por las 48 horas entre cargas de pierna, y posponer no es saltar: sigue pendiente hasta que la hagas.",
+  "El salto se mide una vez cada 4 semanas, en el día de prueba al inicio de Piernas fuerza. Las demás sesiones lo entrenan sin medirlo."
 ];
 
 const JUEGO = {
@@ -347,8 +353,10 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
      n:"Manos en la pared a la altura del pecho, brazos extendidos, cuerpo en línea recta del talón a la cabeza, inclinado unos 45°. Pierna de apoyo con el talón despegado; la otra arriba con la rodilla a la altura de la cadera y la punta del pie hacia arriba. Bajas el pie hasta tocar el suelo bajo la cadera y vuelves a subir, rápido. La cadera no rota ni sube, la lumbar no se arquea. No es subir la rodilla: es golpear el suelo hacia atrás y dejar que rebote arriba."}
    ]},
    {t:"Accesorio",ej:[
-    {x:"Flexión de talones con rodilla flexionada",s:3,r:"12-15",t:"2-1-2",d:60,c:"16 kg",niv:2,loc:"Ambos",
-     n:"Rodilla a 90°: así se aísla el sóleo, motor principal en contactos rápidos y desplazamientos laterales. Última serie al fallo técnico."},
+    {x:"Flexión de talones con rodilla flexionada",s:3,r:"12-15",t:"2-1-2",d:30,c:"16 kg",niv:2,loc:"Ambos",
+     n:"En par con «Plancha Copenhague»: alterna una serie de cada uno, con 30 s entre medio. Rodilla a 90°: así se aísla el sóleo, motor principal en contactos rápidos y desplazamientos laterales. Última serie al fallo técnico."},
+    {x:"Plancha Copenhague",s:2,r:"6-10 por lado",t:"2-1-2",d:30,c:"Peso corporal",niv:3,loc:"Ambos",
+     n:"En par con «Flexión de talones con rodilla flexionada»: alterna una serie de cada uno, con 30 s entre medio; la tercera serie de talones va sola. Aductores y core lateral en un solo ejercicio, los dos huecos que tenía el programa. De lado, apoyado en el antebrazo bajo el hombro, con la pierna de arriba sobre el sofá o una silla y la de abajo colgando por debajo. Sube la cadera hasta que el cuerpo quede recto, mientras la pierna de abajo sube a encontrarse con el sofá, y baja controlando. Empieza con palanca corta, la rodilla apoyada; cuando salgan 2×10 limpias por lado, pasa a palanca larga, con el borde interno del pie. Un programa basado en este ejercicio redujo un 41 % los problemas de ingle en futbolistas: las estocadas abiertas del tenis y las frenadas laterales cargan el aductor de forma parecida."},
     {x:"Isométrico de sentadilla contra la pared",s:3,r:"30 s",t:"Isométrico",d:60,c:"Peso corporal",niv:3,loc:"Ambos",
      n:"Reemplaza al isométrico de superación, que en las escaleras obligaba a meter tronco y brazos. Espalda plana contra la pared, muslos paralelos al suelo, rodillas a 90°, pies lo bastante separados para que la espinilla quede vertical. Es todo cuádriceps y no hay forma de hacer trampa con los brazos. Sube el tiempo hasta 45 s y luego añade chaleco."},
     {x:"Movilidad de tobillo contra pared",s:2,r:"30 s por lado",t:"—",d:30,c:"Sin carga",niv:3,loc:"Ambos",
@@ -378,9 +386,7 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
     {x:"Rotación externa con banda a 90°",s:3,r:"15 por lado",t:"2-1-2",d:30,c:"Banda ligera",niv:3,loc:"Ambos",
      n:"En par con «Antirrotación tipo Pallof»: alterna una serie de cada uno, con 30 s entre medio. Codo a 90°, sin que el hombro se adelante."},
     {x:"Antirrotación tipo Pallof",s:3,r:"30 s por lado",t:"—",d:30,c:"Banda media",niv:3,loc:"Ambos",
-     n:"En par con «Rotación externa con banda a 90°»: alterna una serie de cada uno, con 30 s entre medio. Banda anclada al costado. Extiende los brazos y sostén las manos en la línea media sin que el tronco rote. Si giras, acércate al anclaje."},
-    {x:"Plancha Copenhague",s:2,r:"6-10 por lado",t:"2-1-2",d:45,c:"Peso corporal",niv:3,loc:"Ambos",
-     n:"Aductores y core lateral en un solo ejercicio, los dos huecos que tenía el programa. De lado, apoyado en el antebrazo bajo el hombro, con la pierna de arriba sobre el sofá o una silla y la de abajo colgando por debajo. Sube la cadera hasta que el cuerpo quede recto, mientras la pierna de abajo sube a encontrarse con el sofá, y baja controlando. Empieza con palanca corta, la rodilla apoyada; cuando salgan 2×10 limpias por lado, pasa a palanca larga, con el borde interno del pie. Un programa basado en este ejercicio redujo un 41 % los problemas de ingle en futbolistas: las estocadas abiertas del tenis y las frenadas laterales cargan el aductor de forma parecida."}
+     n:"En par con «Rotación externa con banda a 90°»: alterna una serie de cada uno, con 30 s entre medio. Banda anclada al costado. Extiende los brazos y sostén las manos en la línea media sin que el tronco rote. Si giras, acércate al anclaje."}
    ]}
   ]},
 
@@ -397,10 +403,10 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
      n:"Con los pies a la altura de la cadera el torso queda inclinado, así que el empuje sale en diagonal: es una declinada con más hombro, que es lo que quieres para bloqueo y saque. Con chaleco. La progresión es carga y altura de pies, no la parada de manos, que sale del programa."}
    ]},
    {t:"Accesorio",ej:[
-    {x:"Flexión en paralelas chicas con chaleco",s:4,r:"8-10",t:"3-1-0",d:90,c:"16 kg",niv:2,loc:"Ambos",
-     n:"Reemplaza a la declinada. Sobre las paralelas el pecho baja por debajo de las manos, y esa posición estirada es donde recibe más tensión: la declinada no la da porque el suelo frena antes. Pausa de 1 s abajo. Última serie al fallo técnico."},
-    {x:"Flexión explosiva",s:3,r:"5",t:"X",d:120,c:"Sin carga",niv:3,loc:"Ambos",
-     n:"Fresco dentro del bloque, nunca al final. Busca máxima velocidad de despegue, no altura. La serie termina cuando baja la velocidad, no cuando se acaban las repeticiones: en potencia, una repetición lenta no cuenta."},
+    {x:"Flexión en anillas con pies elevados",s:4,r:"8-12",t:"3-1-1",d:90,c:"Peso corporal",niv:2,loc:"Ambos",
+     n:"Anillas bajas, a 10-15 cm del piso, para que el pecho pase por debajo de las manos, y pies sobre el banco. Cuerpo recto y anillas pegadas al cuerpo al bajar: si se abren hacia los lados, la serie terminó. Arranca sin chaleco; el chaleco entra cuando todas las series lleguen a 12. Si quieres llevar la última serie al fallo, cuando no salgan más pasa sin descanso a las mini paralelas con los pies en el piso y sigue hasta el fallo."},
+    {x:"Flexión explosiva en mini paralelas",s:3,r:"5",t:"X",d:120,c:"Sin carga",niv:3,loc:"Ambos",
+     n:"Bajada controlada y subida a la máxima velocidad posible, sin despegar las manos de las mini paralelas: la potencia está en la aceleración, no en el vuelo. Las mini paralelas dan más recorrido que el piso. La serie termina cuando la velocidad baja, no cuando se acaban las repeticiones."},
     {x:"Elevación lateral con mancuernas",s:3,r:"12-20",t:"1-1-2",d:60,c:"2 × 4-5 kg",niv:3,loc:"Ambos",
      n:"Cubre la única porción del hombro que la rutina no trabajaba de forma directa: el deltoides lateral, el que da el ancho. Brazos unos 30° por delante del cuerpo y codos apenas flexionados. Sube hasta la altura del hombro, no más: por encima, y con el pulgar hacia abajo, aumenta el riesgo de pinzamiento, y tu hombro ya carga remates y saques. Sin impulso del tronco y 2 s bajando. Arranca con 4-5 kg por mano y llega cerca del fallo; cuando las tres series pasen de 20, sube 1 kg por mano. Va después de la flexión explosiva y antes del tríceps: cambias los discos una sola vez, de las dos ligeras a la mancuerna de 10 kg."},
     {x:"Extensión de tríceps sobre la cabeza",s:3,r:"10-12",t:"3-0-1",d:30,c:"Mancuerna 10 kg",niv:3,loc:"Ambos",
@@ -418,8 +424,6 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
   bloques:[
    {t:"Potencia",plyo:true,ej:"PLYO_FUERZA"},
    {t:"Fuerza",ej:[
-    {x:"Salto a una pierna (medición)",s:1,r:"3 por lado",t:"X",d:110,c:"Sin carga",k:6,niv:2,loc:"Ambos",
-     n:"No es entrenamiento, es medición, y va primero porque necesita piernas frescas. Tres por lado contra la pared con tiza, la mejor de cada uno. Resuelve la asimetría con la prueba que la literatura valida, y de paso da tendencia de potencia unilateral. Siempre sin chaleco."},
     {x:"Sentadilla con carga completa",s:4,r:"8-10",t:"4-2-0",d:120,c:"40 kg",niv:2,loc:"Ambos",
      n:"El patrón bilateral que faltaba: el despegue de remate es a dos pies. Chaleco 16, mancuernas 20 y muñequeras 4, que van en las muñecas y por tanto aportan completo: 51 % de sobrecarga. Las mancuernas van apoyadas al hombro, una a cada lado del cuello, NO colgando de las manos: a profundidad los extremos chocan con el piso y el agarre se vuelve el limitante antes que la pierna. Subes de 30 a 40 kg porque a 30 hiciste 12 reps, y eso proyecta un máximo cerca de 150 kg totales; 40 kg externos caen justo en el rango de 8-10. La dificultad la pone también el tempo: bajada de 4 s y pausa real de 2 s abajo, sin rebote. Si no llegas a 8 reps limpias, quita discos antes que recortar el recorrido."},
     {x:"Sentadilla búlgara con chaleco",s:4,r:"6-8 por pierna",t:"3-0-X",d:95,c:"16 kg",niv:1,loc:"Ambos",
@@ -429,7 +433,7 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
     {x:"Peso muerto rumano a una pierna",s:5,sr:3,r:"8-10 por lado",t:"3-0-1",d:80,c:"10 kg",niv:2,loc:"Ambos",
      n:"Lo que más aporta al salto de todo lo añadido. El chaleco sale, y la razón es mecánica, no solo de comodidad: en una bisagra de cadera la masa sobre el torso queda lejos del eje y el momento se lo come la lumbar, que es exactamente la molestia que sentiste. La mancuerna cuelga por debajo de la cadera, con brazo de palanca casi nulo sobre la columna, y además hace de contrapeso que estabiliza. Arrancas en 10 kg, 5 por mano, con el kit cargado al mínimo. Apoya la punta de los dedos en una pared si hace falta: el limitante debe ser el isquio, no el equilibrio. Cuando saques 10 reps limpias por lado, sube a 7 por mano y después a 10. Alterna el lado que empieza."},
     {x:"Empuje de cadera a una pierna",s:3,r:"8-10 por lado",t:"3-0-1",d:80,c:"16 kg",niv:3,loc:"Ambos",
-     n:"Pasa de potencia a volumen: con tempo controlado deja de cubrir la extensión explosiva -eso lo dan ahora la aproximación técnica y el contramovimiento- y se convierte en tu principal fuente de glúteo e isquio. Hombros sobre banco o sofá firme a la altura de los omóplatos, espinilla vertical arriba, barbilla al pecho y costillas abajo. Pausa de medio segundo arriba apretando el glúteo. Se queda en chaleco 16 kg y sube de a poco en este orden: muñequeras de 2 kg sobre el chaleco, luego 4 kg, y solo después una mancuerna sobre el pliegue de la cadera con una toalla doblada debajo."},
+     n:"Pasa de potencia a volumen: con tempo controlado deja de cubrir la extensión explosiva -eso lo dan ahora la aproximación técnica y el salto al escalón- y se convierte en tu principal fuente de glúteo e isquio. Hombros sobre banco o sofá firme a la altura de los omóplatos, espinilla vertical arriba, barbilla al pecho y costillas abajo. Pausa de medio segundo arriba apretando el glúteo. Se queda en chaleco 16 kg y sube de a poco en este orden: muñequeras de 2 kg sobre el chaleco, luego 4 kg, y solo después una mancuerna sobre el pliegue de la cadera con una toalla doblada debajo."},
     {x:"Curl nórdico deslizante, o curl en anillas",s:4,r:"6-8",t:"3-0-1",d:120,c:"Peso corporal",niv:2,loc:"Ambos",
      n:"Boca arriba, talones sobre un paño en piso liso, cadera elevada: deslizas los talones hacia adelante resistiendo y vuelves. No necesita anclaje de tobillos, que es lo que no tienes. Alternativa equivalente: curl de isquios en anillas, talones dentro de las anillas y cadera elevada, alternando con el deslizante en bloques de 6-8 semanas con las mismas 4 series. No suma volumen ni es superior: es variación. Si la cadera cae, acortaste el recorrido."}
    ]},
@@ -459,9 +463,7 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
     {x:"Rotación externa con mancuerna, acostado de lado",s:3,r:"12 por lado",t:"2-1-2",d:30,c:"2-4 kg",niv:3,loc:"Ambos",
      n:"En par con «Colgarse de la barra»: alterna una serie de cada uno, con 30 s entre medio. Acostado de lado, codo pegado al costado a 90°, rotas el antebrazo hacia el techo. Con mancuerna en vez de banda porque la curva de resistencia es la correcta y puedes progresar de kilo en kilo. Carga MUY ligera: la barra sola son 2 kg y con un disco de 1 por lado quedan 4. Los rotadores son músculos pequeños, no les pongas los 10 kg. En la otra sesión de tirón se queda la banda, para conservar la frecuencia que el manguito necesita."},
     {x:"Colgarse de la barra",s:3,r:"30 s",t:"—",d:30,c:"Peso corporal",niv:3,loc:"Ambos",
-     n:"En par con «Rotación externa con mancuerna, acostado de lado»: alterna una serie de cada uno, con 30 s entre medio. 15 s colgado pasivo y 15 s activo hundiendo las escápulas. Codo apenas suelto, no bloqueado, y agarre pronado al ancho de hombros: con el brazo rígido la tracción se concentra en el codo, que es donde apareció molestia. Si persiste, quédate solo con los 15 s pasivos."},
-    {x:"Plancha Copenhague",s:2,r:"6-10 por lado",t:"2-1-2",d:45,c:"Peso corporal",niv:3,loc:"Ambos",
-     n:"Aductores y core lateral en un solo ejercicio, los dos huecos que tenía el programa. De lado, apoyado en el antebrazo bajo el hombro, con la pierna de arriba sobre el sofá o una silla y la de abajo colgando por debajo. Sube la cadera hasta que el cuerpo quede recto, mientras la pierna de abajo sube a encontrarse con el sofá, y baja controlando. Empieza con palanca corta, la rodilla apoyada; cuando salgan 2×10 limpias por lado, pasa a palanca larga, con el borde interno del pie. Un programa basado en este ejercicio redujo un 41 % los problemas de ingle en futbolistas: las estocadas abiertas del tenis y las frenadas laterales cargan el aductor de forma parecida."}
+     n:"En par con «Rotación externa con mancuerna, acostado de lado»: alterna una serie de cada uno, con 30 s entre medio. 15 s colgado pasivo y 15 s activo hundiendo las escápulas. Codo apenas suelto, no bloqueado, y agarre pronado al ancho de hombros: con el brazo rígido la tracción se concentra en el codo, que es donde apareció molestia. Si persiste, quédate solo con los 15 s pasivos."}
    ]}
   ]},
 
@@ -474,10 +476,10 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
      n:"Cuanto más elevados los pies, más vertical el empuje. Con chaleco y sobre paralelas chicas el rango es mayor. La progresión es carga y altura de pies; la parada de manos queda fuera del programa."}
    ]},
    {t:"Accesorio",ej:[
-    {x:"Flexión en paralelas chicas con chaleco",s:4,r:"10-12",t:"3-1-0",d:90,c:"16 kg",niv:2,loc:"Ambos",
-     n:"Misma ejecución que en la otra sesión de empuje, con más repeticiones: esta es la de volumen del patrón. Última serie al fallo técnico."},
-    {x:"Flexión pliométrica con palmada",s:3,r:"5",t:"X",d:120,c:"Sin carga",niv:3,loc:"Ambos",
-     n:"Solo si la flexión explosiva te sale limpia. Aterriza con codos blandos. Igual que la explosiva: la serie termina cuando baja la velocidad de despegue."},
+    {x:"Flexión en anillas con pies elevados",s:4,r:"8-12",t:"3-1-1",d:90,c:"Peso corporal",niv:2,loc:"Ambos",
+     n:"Anillas bajas, a 10-15 cm del piso, para que el pecho pase por debajo de las manos, y pies sobre el banco. Cuerpo recto y anillas pegadas al cuerpo al bajar: si se abren hacia los lados, la serie terminó. Arranca sin chaleco; el chaleco entra cuando todas las series lleguen a 12. Si quieres llevar la última serie al fallo, cuando no salgan más pasa sin descanso a las mini paralelas con los pies en el piso y sigue hasta el fallo."},
+    {x:"Flexión explosiva en mini paralelas",s:3,r:"5",t:"X",d:120,c:"Sin carga",niv:3,loc:"Ambos",
+     n:"Bajada controlada y subida a la máxima velocidad posible, sin despegar las manos de las mini paralelas: la potencia está en la aceleración, no en el vuelo. Las mini paralelas dan más recorrido que el piso. La serie termina cuando la velocidad baja, no cuando se acaban las repeticiones."},
     {x:"Elevación lateral con mancuernas",s:3,r:"12-20",t:"1-1-2",d:30,c:"2 × 4-5 kg",niv:3,loc:"Ambos",
      n:"En par con «Rueda abdominal, de rodillas»: alterna una serie de cada uno, con 30 s entre medio. Cubre la única porción del hombro que la rutina no trabajaba de forma directa: el deltoides lateral, el que da el ancho. Brazos unos 30° por delante del cuerpo y codos apenas flexionados. Sube hasta la altura del hombro, no más: por encima, y con el pulgar hacia abajo, aumenta el riesgo de pinzamiento, y tu hombro ya carga remates y saques. Sin impulso del tronco y 2 s bajando. Arranca con 4-5 kg por mano y llega cerca del fallo; cuando las tres series pasen de 20, sube 1 kg por mano."}
    ]},
@@ -490,30 +492,35 @@ const SESIONES = [ {id:"piernas-r",grupo:"Piernas",var:"Reactivo",pierna:true,
   ]}
 ];
 
+/* Día de prueba: el salto se mide una vez cada PRUEBA_DIAS días, al inicio
+   de Piernas fuerza, y no en cada sesión. Entrenar el salto y medirlo son
+   cosas distintas. */
+const PRUEBA_DIAS = 28;
+const PRUEBA = {t:"Día de prueba",ej:[
+    {x:"Salto contramovimiento con manos en la cadera",s:1,r:"3 intentos",t:"X",d:120,c:"Sin carga",k:3,niv:1,loc:"Ambos",
+     n:"Manos en la cadera, misma pared y mismo calzado de siempre, tiza en los dedos. Tres intentos con un minuto entre cada uno; anota el mejor. Sin chaleco: es una medición."},
+    {x:"Salto a una pierna (medición)",s:1,r:"3 por lado",t:"X",d:120,c:"Sin carga",k:6,niv:1,loc:"Ambos",
+     n:"Tres por lado contra la pared con tiza; anota el mejor de cada pierna y alterna el lado que empieza. Con más de 10 % de diferencia entre piernas hay asimetría que revisar; tu última medición dio 1 %."},
+    {x:"Salto a escalón máximo (prueba)",s:1,r:"3 intentos",t:"X",d:120,c:"Sin carga",k:6,niv:1,loc:"Ambos",
+     n:"Busca el peldaño más alto al que subes de un salto, con aterrizaje limpio y sin recoger las rodillas al pecho. En ese peldaño haz 3 intentos y anota cuántos salieron limpios. Bajas caminando, nunca saltando. Sin chaleco."}
+]};
+
 const PLYO = {
  fuerza:{
   1:[{x:"Pogos (rebotes de tobillo)",s:3,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:1,loc:"Ambos",
-      n:"Reemplaza al hollow hold: mismo patrón antiextensión. En el estudio EMG de referencia el rollout aparece entre los de mayor activación de recto abdominal y oblicuos, con actividad lumbar baja. Con tu experiencia previa arrancas en rango completo de rodillas, 8-12 reps, no en rango corto. El fallo no es no poder volver, es que la lumbar se arquee: ahi acortas el recorrido. Costillas abajo y pelvis metida. Progresión cuando 3x12 salga limpio: pausa de 2 s en extensión, después de pie contra la pared. Se queda en una sola sesión de empuje: un ejercicio de antiextensión hecho a nivel real rinde más que dos fáciles, y las sesiones de empuje ya son las más largas."},
+      n:"Mínimo tiempo de contacto: rebota sobre la parte delantera del pie, con las rodillas casi extendidas. Tres series y nada más en esta fase: el tendón se adapta más lento que el músculo."},
      {x:"Salto a escalón alto",s:3,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:1,loc:"Ambos",
       n:"Sube de un salto y baja caminando. Nunca bajes saltando. Puedes usar chaleco en las series de entrenamiento, pero la que anotas va siempre sin él."}],
   2:[{x:"Salto vertical con aproximación",s:4,sm:3,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:1,loc:"Espacio",
       n:"Aproximación de 3 pasos. Busca altura máxima: si baja, corta la serie. Sin chaleco: aquí buscas altura máxima y es además una marca."},
      {x:"Salto a escalón alto por velocidad",s:4,sm:3,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:1,loc:"Casa",
       n:"Sustituye al salto con aproximación en casa: al subir la cadera sube pero la cabeza casi no, así que el techo bajo no estorba. Altura 40-50 cm, unos tres peldaños, con aterrizaje casi de pie. Con 77 cm se sube sin impulso pero recogiendo mucho las rodillas, y eso mide flexibilidad de cadera. Baja caminando. Cuando se sienta fácil, hazlo a una pierna sobre la misma altura, no más alto. Puedes usar chaleco en las series de entrenamiento, pero la que anotas va siempre sin él."},
-     {x:"Salto contramovimiento",s:4,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:3,loc:"Espacio",
-      n:"Sin pasos previos. Un solo descenso rápido y salta."},
-     {x:"Salto contramovimiento con manos en la cadera",s:4,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:3,loc:"Casa",
-      n:"Versión para techo bajo: sin balanceo de brazos la cabeza sube unos 20 cm sobre tu estatura. Pierdes el 10 % que aportan los brazos, conservas el trabajo de pierna. La marca se toma siempre sin chaleco: es la condición de referencia."},
      {x:"Pogos (rebotes de tobillo)",s:3,r:"10",t:"X",d:90,c:"Sin carga",k:10,niv:3,loc:"Ambos",
       n:"Mínimo tiempo de contacto. Fílmate en cámara lenta para verificarlo. Admite chaleco en las series de entrenamiento. La que cronometras, sin él."}],
   3:[{x:"Salto vertical con aproximación",s:3,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:1,loc:"Espacio",
       n:"Aproximación de 3 pasos. Marca la pared para ver el progreso dentro de la sesión. Necesita techo por encima de 2,6 m. Sin chaleco: aquí buscas altura máxima y es además una marca."},
      {x:"Salto a escalón alto por velocidad",s:3,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:1,loc:"Casa",
-      n:"Sustituye al salto con aproximación en casa. Sube de un salto y baja caminando. Puedes usar chaleco en las series de entrenamiento, pero la que anotas va siempre sin él."},
-     {x:"Salto contramovimiento",s:2,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:3,loc:"Espacio",
-      n:"Es tu potencia pura, sin la ayuda de la carrera."},
-     {x:"Salto contramovimiento con manos en la cadera",s:2,r:"3",t:"X",d:120,c:"Sin carga",k:3,niv:3,loc:"Casa",
-      n:"Sin balanceo de brazos cabe en cualquier techo estándar. Marca la pared con tiza y anota la mejor del día: para tendencia basta la marca cruda, no hace falta restar tu alcance de pie. La marca se toma siempre sin chaleco: es la condición de referencia."}]
+      n:"Sustituye al salto con aproximación en casa. Sube de un salto y baja caminando. Puedes usar chaleco en las series de entrenamiento, pero la que anotas va siempre sin él."}]
  },
  reactivo:{
   1:[{x:"Pogos (rebotes de tobillo)",s:4,r:"10",t:"X",d:60,c:"Sin carga",k:10,niv:1,loc:"Ambos",
@@ -596,12 +603,11 @@ const MET = {
   "Fondos en paralelas con chaleco":               {id:"fondos",   u:"reps", meta:8},
   "Fondos en anillas":                             {id:"fondosan", u:"reps", meta:8},
   "Flexión pike con pies elevados":                {id:"pike",     u:"reps", meta:8},
-  "Flexión en paralelas chicas con chaleco":       {id:"paralelas",u:"reps", meta:12},
+  "Flexión en anillas con pies elevados":          {id:"flexanillas",u:"reps", meta:12},
   "Cuerda de alta frecuencia":                     {id:"cuerda",   u:"s seguidos", meta:30},
   "Pogos (rebotes de tobillo)":                    {id:"pogos",    u:"s en 10 rebotes", meta:4, menos:true},
   "Salto contramovimiento con manos en la cadera": {id:"cmj",      u:"cm en la pared"},
-  "Salto a escalón alto por velocidad":            {id:"escalon",  esc:true, meta:5},
-  "Salto a escalón alto":                          {id:"escalon",  esc:true, meta:5},
+  "Salto a escalón máximo (prueba)":               {id:"escalon",  esc:true, meta:5},
   "Extensión de tríceps sobre la cabeza":          {id:"triceps",  u:"reps", meta:15},
   "Curl inclinado con mancuernas":                 {id:"curl",     u:"reps", meta:20},
   "Elevación lateral con mancuernas":              {id:"lateral",  u:"reps", meta:20},
@@ -610,20 +616,23 @@ const MET = {
   "Salto a una pierna (medición)":                 {id:"sl",       u:"cm en la pared", par:true}
 };
 
-/* Los indicadores de salto que resumen el rendimiento. Son indirectos:
-   ninguno mide la aproximación de remate, que sigue necesitando el test
-   de referencia con pared y carrera. */
+/* Indicadores de rendimiento, en tres grupos. Los de fuerza se llenan con
+   lo que anotas en cada sesión; los de salto, en el día de prueba mensual. */
 const INDICADORES = [
-  {id:"cmj",     nom:"Marca de contramovimiento", u:"cm",
-   sub:"Manos en la cadera, misma pared, mismo calzado. Sin brazos el número es más bajo pero más repetible: el balanceo es la principal fuente de ruido en este test."},
-  {id:"escalon", nom:"Salto a escalón",           u:"",  esc:true,
-   sub:"Peldaño alcanzado más intentos limpios de tres. Los intentos dan gradación dentro del mismo peldaño: sin ellos el indicador pasaría meses plano. Mezcla salto con recogida de cadera."},
-  {id:"sl",      nom:"Salto a una pierna",        u:"cm", par:true,
-   sub:"El test que decide la asimetría: el umbral del 10 % está validado sobre saltos unilaterales, no sobre repeticiones al fallo."},
-  {id:"pogos",   nom:"Diez pogos",                u:"s",  menos:true,
-   sub:"Reactividad de tobillo. Menos tiempo es mejor, así que la barra está invertida."},
-  {id:"salto5",  nom:"Salto percibido en partido",u:"/5", soft:true,
-   sub:"Tu propia percepción tras jugar. Es blando, pero es la variable que de verdad te importa y en veinte partidos es una tendencia."}
+  {grupo:"Fuerza de pierna", id:"sentadilla", nom:"Sentadilla con carga completa", u:"reps",
+   sub:"Repeticiones de la última serie con 40 kg. Si cambias la carga, la tendencia se lee desde ese día."},
+  {grupo:"Fuerza de pierna", id:"bulgara", nom:"Sentadilla búlgara con chaleco", u:"reps",
+   sub:"Repeticiones por pierna en la última serie, con 16 kg."},
+  {grupo:"Tren superior", id:"domprona", nom:"Dominada prona con chaleco", u:"reps",
+   sub:"Con 16 kg. Los discos entran cuando todas las series repiten el mismo número dos microciclos seguidos."},
+  {grupo:"Tren superior", id:"fondos", nom:"Fondos en paralelas con chaleco", u:"reps",
+   sub:"Con 16 kg, mismo criterio que la dominada para sumar discos."},
+  {grupo:"Potencia, prueba cada 4 semanas", id:"cmj", nom:"Salto contramovimiento", u:"cm",
+   sub:"Manos en la cadera, misma pared, mismo calzado. Es la marca en la pared, no la altura del salto."},
+  {grupo:"Potencia, prueba cada 4 semanas", id:"sl", nom:"Salto a una pierna", u:"cm", par:true,
+   sub:"La prueba que decide la asimetría."},
+  {grupo:"Potencia, prueba cada 4 semanas", id:"escalon", nom:"Salto a escalón máximo", u:"", esc:true,
+   sub:"Peldaño alcanzado más intentos limpios de tres."}
 ];
 
 const metDe = e => MET[e.x] || null;
@@ -679,7 +688,7 @@ function segTrabajo(e){
 }
 function minutosDe(s, n){
   let seg = 0;
-  s.bloques.forEach(b=>{
+  bloquesBase(s).forEach(b=>{
     let ej = b.ej;
     if(ej==="PLYO_FUERZA") ej = PLYO.fuerza[fase];
     if(ej==="PLYO_REACTIVO") ej = PLYO.reactivo[fase];
@@ -798,8 +807,15 @@ function seriesDe(e){
   if(nivel===2 && e.sr) return e.sr;
   return e.s;
 }
+function ultimaPrueba(){
+  const r = registro.find(r=>r.id==="piernas-f" && r.met && (r.met.cmj!=null || r.met.sl_i!=null));
+  return r ? r.fecha : null;
+}
+function tocaPrueba(){ const u = ultimaPrueba(); return !u || diasDesde(u) >= PRUEBA_DIAS; }
+const bloquesBase = s => (s.id==="piernas-f" && tocaPrueba()) ? [PRUEBA, ...s.bloques] : s.bloques;
+
 function bloquesDe(s){
-  return s.bloques.map(b=>{
+  return bloquesBase(s).map(b=>{
     let ej = b.ej;
     if(ej==="PLYO_FUERZA") ej = PLYO.fuerza[fase];
     if(ej==="PLYO_REACTIVO") ej = PLYO.reactivo[fase];
@@ -808,7 +824,15 @@ function bloquesDe(s){
 }
 const idEj = (s,bi,ei)=> s.id+"-"+bi+"-"+ei+"-"+fase+"-"+nivel+"-"+lugar;
 
-const sugerida = ()=> SESIONES.find(s=>!ciclo.hechas[s.id]) || SESIONES[0];
+/* La sesión que toca es la primera pendiente, en orden, que se puede hacer
+   hoy. Una de pierna dentro de las 48 h se pospone, no se salta: sigue
+   primera en la fila para cuando se libere. */
+const pendientes = ()=> SESIONES.filter(s=>!ciclo.hechas[s.id]);
+function piernaLibre(){ const up = ultimaPierna(); return !up || diasDesde(up) >= 2; }
+function sugerida(){
+  const p = pendientes();
+  return p.find(s=>!s.pierna || piernaLibre()) || p[0] || SESIONES[0];
+}
 const hechasDe = s => (activa && activa.id===s.id) ? activa.hechas : {};
 
 function totales(s){
@@ -948,9 +972,11 @@ function spark(vals, menos){
 
 function panelRendimiento(){
   let html = `<div class="rend"><h3>Rendimiento</h3>
-    <p class="reg-sub">Indicadores indirectos de salto. Se llenan solos cada vez que entrenas pierna, sin test aparte. Barra más alta siempre es mejor.</p>`;
+    <p class="reg-sub">Fuerza y potencia. Los de fuerza se llenan con lo que anotas en cada sesión; los de salto, en el día de prueba, una vez cada ${PRUEBA_DIAS} días. Barra más alta, mejor.</p>`;
+  let grupoAct = null;
 
   INDICADORES.forEach(ind=>{
+    if(ind.grupo!==grupoAct){ html += `<h4 class="ind-grupo">${esc(ind.grupo)}</h4>`; grupoAct = ind.grupo; }
     const s = serie(ind.id);
     const vals = s.map(x=>x.v);
     html += `<div class="ind"><div class="ind-top">
@@ -978,7 +1004,7 @@ function panelRendimiento(){
         const asim = mx>0 ? (mx-mn)/mx*100 : 0;
         const debil = r.sl_i < r.sl_d ? "izquierda" : "derecha";
         sub = `asimetría ${asim.toFixed(1).replace(".",",")} %, ` +
-              (asim>10 ? `por encima del 10 %: mantén la regla de empezar por la ${debil} e igualar repeticiones, y considera devolver la serie extra`
+              (asim>10 ? `por encima del 10 %, con la ${debil} más débil: vale la pena revisarlo`
                        : "por debajo del 10 %: no hay asimetría que corregir") + ` · ` + sub;
       }
       html += `<p class="ind-sub">${esc(sub)}</p>`;
@@ -1058,7 +1084,13 @@ function pintaSesion(){
   const tope = FASES[fase].tope;
 
   const K = calcKi(), TR = SAIYAN[K.nivel-1];
-  let html = `<header class="head">
+  let html = "";
+  if(s.id!==sug.id){
+    html += `<div class="aviso toca"><span class="toca-lab">Hoy toca</span><b>${esc(sug.grupo)} ${esc(sug.var)}</b>${(sug.id==="piernas-f"&&tocaPrueba())?" · día de prueba":""}
+      <p>${ciclo.hechas[s.id] ? "Esta ya la hiciste en el microciclo "+ciclo.n+", el "+fechaCorta(ciclo.hechas[s.id])+". " : ""}Trabaja la sesión que toca. Solo se pospone por un partido o por las 48 horas entre cargas de pierna.</p>
+      <button data-ir="${sug.id}">Ir a la que toca</button></div>`;
+  }
+  html += `<header class="head">
     <p class="eyebrow">Microciclo ${ciclo.n}, ${Object.keys(ciclo.hechas).length} de 6 sesiones hechas</p>
     <h1>${esc(s.grupo)}</h1>
     <p class="focus">${esc(s.foco)}</p>
@@ -1122,14 +1154,13 @@ function pintaSesion(){
   }
   html += `</header>`;
 
-  if(ciclo.hechas[s.id]){
-    html += `<div class="aviso"><b>Ya hiciste esta sesión en el microciclo ${ciclo.n}</b>, el ${fechaCorta(ciclo.hechas[s.id])}.
-      Puedes repetirla, pero la sugerida es <b>${esc(sug.grupo)} ${esc(sug.var)}</b>.
-      <button data-ir="${sug.id}">Ir a esa</button></div>`;
-  } else if(s.id!==sug.id){
-    html += `<div class="aviso">La siguiente sugerida del microciclo es <b>${esc(sug.grupo)} ${esc(sug.var)}</b>.
-      Si hoy te conviene esta, adelante: el orden importa menos que no saltarse ninguna.
-      <button data-ir="${sug.id}">Ir a la sugerida</button></div>`;
+  const pBloq = pendientes().find(x=>x.pierna && !piernaLibre());
+  if(pBloq && pBloq.id!==s.id){
+    html += `<div class="aviso"><b>${esc(pBloq.grupo)} ${esc(pBloq.var)}</b> sigue pendiente y queda primera en la fila: se libera ${diasDesde(ultimaPierna())>=1?"mañana":"pasado mañana"}, al cumplir 48 horas.</div>`;
+  }
+  if(s.id==="piernas-f" && tocaPrueba()){
+    const u = ultimaPrueba();
+    html += `<div class="aviso"><b>Hoy es día de prueba.</b> ${u?"La última medición fue el "+fechaCorta(u)+". ":""}La sesión abre con el bloque de prueba; si hoy tienes espacio, haz también el test de referencia y anótalo en Registro.</div>`;
   }
   if(s.pierna){
     const up = ultimaPierna();
